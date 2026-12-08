@@ -1,20 +1,25 @@
 # Project
 
-Projekt szkoleniowy (2019–2020): aplikacja do zarządzania projektami (projekty, tablice, sprinty, zadania, użytkownicy z rolami) – Spring Boot 2.2, Spring Security, Spring Data JPA, Thymeleaf, MySQL.
+Aplikacja webowa do zarządzania projektami (projekty, sprinty, zadania, użytkownicy) — Spring Boot 2.2, Spring Data JPA, Thymeleaf, MySQL.
+Status: projekt szkoleniowy / we wczesnej fazie (obecnie działa rejestracja użytkownika).
 
-## Konfiguracja bazy
+## Wymagania
+- Java 8+ (sprawdzone na 21), Maven (lub `./mvnw`)
+- MySQL 8 z bazą `project`
+
+## Konfiguracja
+Dane dostępowe do bazy podaje się zmiennymi środowiskowymi (nie commituj haseł):
 
 | Zmienna | Domyślnie |
 | --- | --- |
 | `DB_URL` | `jdbc:mysql://localhost:3306/project?useSSL=false&serverTimezone=UTC` |
 | `DB_USERNAME` | `root` |
-| `DB_PASSWORD` | (puste) |
+| `DB_PASSWORD` | puste |
 
-## Uruchomienie
+Uwaga: `spring.jpa.hibernate.ddl-auto=create-drop` kasuje schemat przy każdym starcie — nie używać na danych produkcyjnych.
 
+## Uruchomienie i testy
 ```bash
-export DB_PASSWORD=...
-./mvnw spring-boot:run
+DB_PASSWORD=... ./mvnw spring-boot:run
+DB_PASSWORD=... ./mvnw verify   # test kontekstu wymaga działającego MySQL
 ```
-
-`ProjectApplicationTests` wymaga działającego MySQL; testy jednostkowe: `./mvnw test -Dtest=UserServiceImplTest`.
